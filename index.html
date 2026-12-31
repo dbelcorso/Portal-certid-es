@@ -88,15 +88,15 @@
             const ehSP = estado === 'SP';
             const ehRJ = estado === 'RJ';
 
-            const linkTJ = ehSP ? "https://esaj.tjsp.jus.br/sco/abrirCadastro.do" : ehRJ ? "https://www3.tjrj.jus.br/siteprtc/" : "https://rupe.tjmg.jus.br/rupe/0/tjmg/";
-            const linkFazenda = ehSP ? "https://www.dividaativa.pge.sp.gov.br/" : ehRJ ? "https://www.meuatendimento.fazenda.rj.gov.br/" : "https://www.fazenda.mg.gov.br/";
-            const linkTRF = ehSP ? "https://web.trf3.jus.br/certidao-regional/Certidao/Solicitar" : ehRJ ? "https://www.trf2.jus.br/servicos/certidao-eletronica" : "https://www.trf6.jus.br/";
+            const linkTJ = ehSP ? "https://esaj.tjsp.jus.br/sco/abrirCadastro.do" : ehRJ ? "https://www.tjrj.jus.br/web/guest/certidoes" : "https://www.tjmg.jus.br/portal-tjmg/";
+            const linkFazenda = ehSP ? "https://www4.fazenda.sp.gov.br/SIDEB/CertidaoNegativaDebitos/" : ehRJ ? "https://portal.fazenda.rj.gov.br/certidoes-de-regularidade-fiscal/" : "https://www.fazenda.mg.gov.br/";
+            const linkTRF = ehSP ? "https://www.trf3.jus.br/certidoes" : ehRJ ? "https://www.trf2.jus.br/jf2/certidoes-judiciais" : "https://portal.trf6.jus.br/certidao-online7/";
 
             // Categorização Didática e Tags Visuais de Prioridade
             return {
                 imovel: [
-                    { nome: "Matrícula Atualizada do Imóvel", url: "https://www.registradores.onr.org.br", prioridade: "Obrigatório", cor: "bg-red-100 text-red-700" },
-                    { nome: "Certidão Negativa de Ônus e Ações", url: "https://www.registradores.onr.org.br", prioridade: "Obrigatório", cor: "bg-red-100 text-red-700" },
+                    { nome: "Matrícula Atualizada do Imóvel", url: "https://www.ridigital.org.br/", prioridade: "Obrigatório", cor: "bg-red-100 text-red-700" },
+                    { nome: "Certidão Negativa de Ônus e Ações", url: "https://www.ridigital.org.br/", prioridade: "Obrigatório", cor: "bg-red-100 text-red-700" },
                     { nome: "Débitos Municipais / IPTU", url: linkPrefeitura, prioridade: "Obrigatório", cor: "bg-red-100 text-red-700" }
                 ],
                 justica: [
@@ -105,10 +105,10 @@
                     { nome: "Ações Criminais", url: linkTJ, prioridade: "Obrigatório", cor: "bg-red-100 text-red-700" },
                     { nome: "Débitos Trabalhistas (CNDT)", url: "https://cndt-certidao.tst.jus.br/", prioridade: "Obrigatório", cor: "bg-red-100 text-red-700" },
                     { nome: "Certidão Justiça Federal (TRF)", url: linkTRF, prioridade: "Obrigatório", cor: "bg-red-100 text-red-700" },
-                    { nome: "Protestos de Títulos (CENPROT)", url: "https://site.cenprotnacional.org.br", prioridade: "Obrigatório", cor: "bg-red-100 text-red-700" },
+                    { nome: "Protestos de Títulos (CENPROT)", url: "https://www.pesquisaprotesto.com.br/", prioridade: "Obrigatório", cor: "bg-red-100 text-red-700" },
                     { nome: "Falências e Recuperações", url: linkTJ, prioridade: "Complementar", cor: "bg-slate-100 text-slate-600" },
                     { nome: "Fazenda Estadual", url: linkFazenda, prioridade: "Complementar", cor: "bg-slate-100 text-slate-600" },
-                    { nome: "Dívida Ativa da União (PGFN)", url: "https://solucoes.receita.fazenda.gov.br/Servicos/certidaointernet/PJ/EmitirPGFN", prioridade: "Complementar", cor: "bg-slate-100 text-slate-600" }
+                    { nome: "Dívida Ativa da União (PGFN)", url: "https://servicos.receitafederal.gov.br/servico/certidoes/home", prioridade: "Complementar", cor: "bg-slate-100 text-slate-600" }
                 ],
                 partes: [
                     { nome: "Casamento / Registro Civil", url: "https://www.registrocivil.org.br", prioridade: "Complementar", cor: "bg-slate-100 text-slate-600" }
@@ -117,9 +117,9 @@
         }
 
         const baseDados = [
-            { cidade: "Osasco", estado: "SP", grupos: obterCertidoes("Osasco", "SP", "https://servicos.osasco.sp.gov.br/") },
+            { cidade: "Osasco", estado: "SP", grupos: obterCertidoes("Osasco", "SP", "https://osasco.sp.gov.br/") },
             { cidade: "São Paulo (Capital)", estado: "SP", grupos: obterCertidoes("São Paulo", "SP", "https://duc.prefeitura.sp.gov.br/") },
-            { cidade: "Barueri", estado: "SP", grupos: obterCertidoes("Barueri", "SP", "https://www.barueri.sp.gov.br/servicos") },
+            { cidade: "Barueri", estado: "SP", grupos: obterCertidoes("Barueri", "SP", "https://portal.barueri.sp.gov.br/") },
             { cidade: "Guarulhos", estado: "SP", grupos: obterCertidoes("Guarulhos", "SP", "https://www.guarulhos.sp.gov.br/") },
             { cidade: "Campinas", estado: "SP", grupos: obterCertidoes("Campinas", "SP", "https://portal.campinas.sp.gov.br/") },
             { cidade: "Santo André", estado: "SP", grupos: obterCertidoes("Santo André", "SP", "https://www.santoandre.sp.gov.br/") },
